@@ -1,0 +1,40 @@
+name: 小元邀请码候选收集
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/xiaoyuan-sweep.yml"
+      - ".github/scripts/xiaoyuan_sweep.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xiaoyuan-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 扫公开搜索结果收集候选码
+        run: python3 .github/scripts/xiaoyuan_sweep.py
+      - name: 有变化才提交候选池
+        run: |
+          git config user.name "xiaoyuan-sweep[bot]"
+          git config user.email "xiaoyuan-sweep@users.noreply.github.com"
+          git add xiaoyuan/candidates.json
+          if git diff --cached --quiet; then
+            echo "候选池无变化，不提交"
+          else
+            git commit -m "小元候选码池更新"
+            git push
+          fi
