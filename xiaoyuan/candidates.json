@@ -1,5 +1,12 @@
 {
   "note": "候选码池：自动收集、未经核对，不代表能用。核对上站见 data.json。",
-  "lastSweepUtc": null,
-  "candidates": []
+  "lastSweepUtc": "2026-12-30T16:03:56Z",
+  "candidates": [
+    {
+      "code": "G1C2K",
+      "foundAtUtc": "2026-12-30T16:03:56Z",
+      "source": "duckduckgo 搜索「小元邀请码 送 先到先得」",
+      "snippet": "用户需要将元宝 App 更新到 2.57.0 以上版本，右下角点击「我们」一「派邀请码」输入邀请码（G1C2K）就能创建属于自己的派，数量有限，先到先得。 www.ithome.com/0/"
+    }
+  ]
 }
