@@ -139,6 +139,7 @@
     <label><input type="checkbox" id="freshOnly">只看 1 小时内的</label>
     <label><input type="checkbox" id="notifyOn">新码推送到手机（锁屏也提醒）</label>
     <button type="button" class="btn quiet" id="refreshNow">立即刷新</button>
+    <span id="quota" style="color:var(--muted)"></span>
   </div>
 
   <h2>最新邀请码</h2>
@@ -296,8 +297,9 @@
     document.getElementById("statAvail").textContent = avail.length;
     var feed=document.getElementById("feed");
     if(codes.length){
-      feed.innerHTML=codes.slice(0,8).map(function(it){
-        return "<li><span><code>"+it.code+"</code> "+esc(it.platform||"公开分享")+(it.status==="used"?" · 已使用":" · 可能可用")+"</span><span>"+ago(it.postedAtUtc||it.foundAt)+"</span></li>";
+      feed.innerHTML=codes.slice(0,10).map(function(it){
+        var masked=it.code.slice(0,2)+"*"+it.code.slice(3);
+        return "<li><span>有人领取了 <code>"+masked+"</code> · "+esc(it.platform||"公开分享")+"</span><span>"+ago(it.postedAtUtc||it.foundAt)+"</span></li>";
       }).join("");
     } else {
       feed.innerHTML="<li>巡检中，有新码上站会显示在这里。</li>";
@@ -374,12 +376,28 @@
   document.getElementById("scrollQr").addEventListener("click",function(){
     document.querySelector('[aria-label="AI交流群28"]').scrollIntoView({behavior:"smooth"});
   });
+  function quotaLeft(){
+    var today=new Date().toDateString();
+    var q=store("xiaoyuan-quota-v1")||{};
+    if(q.day!==today){ q={day:today,used:0}; store("xiaoyuan-quota-v1",q); }
+    return 2-q.used;
+  }
+  function showQuota(){
+    var el=document.getElementById("quota");
+    if(el) el.textContent="今日可揭晓额度 "+Math.max(0,quotaLeft())+"/2 · 每日 00:00 恢复";
+  }
   window.revealCode=function(code){
     var r=store("xiaoyuan-revealed-v1")||{};
+    if(!r[code]){
+      if(quotaLeft()<=0){ toast("今日揭晓额度用完了，明天 00:00 恢复，先进群蹲码"); return; }
+      var q=store("xiaoyuan-quota-v1"); q.used++; store("xiaoyuan-quota-v1",q);
+    }
     r[code]=(r[code]||0)+1; store("xiaoyuan-revealed-v1",r);
     copyCode(code);
+    showQuota();
     if(window.__lastData) render(window.__lastData);
   };
+  showQuota();
   document.getElementById("shareBtn").addEventListener("click",function(){
     var v=document.getElementById("shareCode").value.trim().toUpperCase();
     var out=document.getElementById("shareOut");
