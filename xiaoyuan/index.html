@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>小元邀请码抓码站 · 腾讯小元邀请码实时汇总</title>
-<meta name="description" content="腾讯小元邀请码全网汇总：公开分享的5位邀请码实时收录、过滤假码、只留24小时内的新码。没码的看问卷排队攻略，进群互助领码。">
+<meta name="description" content="腾讯小元邀请码全网汇总：公开分享的5位邀请码实时收录、过滤假码、只留24小时内的新码，新码一到立刻提醒。没码的看问卷排队攻略，进群互助领码。">
 <style>
   button,[role="button"],input:not([type="checkbox"]){min-height:2rem}
   :root{
@@ -39,38 +39,63 @@
   p{margin:0 0 10px}
   .lede{color:var(--hero-muted);position:relative;z-index:1;font-size:.98rem;margin:0}
   .lede strong{color:var(--hero-ink)}
-  .meta{display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:6px;margin:14px 0;box-shadow:var(--shadow)}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:6px;margin:14px 0;box-shadow:var(--shadow)}
   .meta>div{padding:12px 14px;border-left:1px solid var(--line)}
   .meta>div:first-child{border-left:0}
   .meta dt{color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.06em}
   .meta dd{margin:3px 0 0;font-weight:800;font-size:.98rem;line-height:1.45}
   .meta dd small{font-weight:500;color:var(--muted);font-size:.82rem;display:block}
+  @media (max-width:760px){.meta{grid-template-columns:1fr 1fr}.meta>div:nth-child(3){border-left:0}.meta>div{border-top:1px solid var(--line)}.meta>div:nth-child(-n+2){border-top:0}}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin:14px 0}
   .empty{text-align:center;color:var(--muted);padding:26px 14px}
   .empty .big{font-size:1.05rem;font-weight:800;color:var(--ink);margin-bottom:6px}
-  .code-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--paper2)}
+  .spotlight{background:var(--hero);color:var(--hero-ink);border-radius:20px;padding:22px;margin:14px 0;box-shadow:var(--shadow-lg);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+  .spotlight::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 180px at 18% 0%,rgba(125,184,255,.2),transparent 65%);pointer-events:none}
+  .spotlight>*{position:relative;z-index:1}
+  .spot-label{font-size:.82rem;font-weight:800;color:var(--sky);display:flex;align-items:center;gap:8px}
+  .spot-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:2.4rem;font-weight:900;letter-spacing:.18em;line-height:1.2}
+  .spot-src{font-size:.85rem;color:var(--hero-muted)}
+  .spot-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:10px 20px;font-weight:800;cursor:pointer;font-size:.95rem}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;color:var(--hero-ink);border:1.5px solid rgba(125,184,255,.55)}
+  .btn.quiet{background:var(--paper2);color:var(--accent-strong);border:1px solid var(--line);padding:6px 14px;font-size:.86rem;border-radius:10px}
+  .filters{display:flex;gap:16px;flex-wrap:wrap;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0;box-shadow:var(--shadow);font-size:.92rem;font-weight:650}
+  .filters label{display:inline-flex;gap:7px;align-items:center;cursor:pointer}
+  .filters input{width:18px;height:18px;accent-color:var(--accent)}
+  .code-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--paper)}
+  .code-row.fresh{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
   .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.55rem;font-weight:900;letter-spacing:.14em;color:var(--accent-strong)}
   .tag{font-size:.75rem;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--ok-bg);color:var(--ok)}
   .tag.used{background:var(--warn-bg);color:var(--warn)}
+  .tag.fresh{background:var(--ok);color:#fff}
   .src{font-size:.82rem;color:var(--muted);flex:1;min-width:140px}
-  .copy-btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 16px;font-weight:800;cursor:pointer;font-size:.92rem}
-  .copy-btn:active{transform:scale(.97)}
+  .row-btns{display:flex;gap:8px}
   ol.steps{padding-left:1.3rem;line-height:1.7;margin:6px 0}
   ol.steps li{margin:0 0 9px}
   ol.steps li::marker{color:var(--accent);font-weight:900}
   .warnbox{background:var(--warn-bg);color:var(--warn);border-radius:14px;padding:12px 16px;font-weight:700;font-size:.94rem;margin:14px 0}
+  .plats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+  .platcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .platcard b{font-size:1rem}
+  .platcard span{color:var(--muted);font-size:.85rem;display:block;margin-bottom:12px;line-height:1.55;flex:1}
+  .platcard .btn{align-self:flex-start}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:var(--shadow)}
+  summary{font-weight:800;cursor:pointer}
+  details p{margin:10px 0 0;color:var(--muted);font-size:.94rem}
   footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;line-height:1.65;text-align:center}
   #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#16202e;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.92rem;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  #newAlert{display:none;background:var(--ok-bg);color:var(--ok);border:1.5px solid var(--ok);border-radius:14px;padding:12px 16px;font-weight:800;margin:14px 0;text-align:center}
 </style>
 </head>
 <body>
 <main>
-  <div class="topstrip">⚡ <b>全网首家小元码源</b> · 公开码实时收录 · <b>只留 24 小时内的新码</b> · 假码秒踢 · 点一下码就到手</div>
+  <div class="topstrip">⚡ <b>全网首家小元码源</b> · 每 10 分钟扫一轮公开帖 · <b>只留 24 小时内的新码</b> · 假码秒踢 · <b>新码一到立刻提醒</b> · 点一下码就到手</div>
   <header class="hero">
-    <div class="hero-top"><span class="live-pill"><span class="dot"></span>实时巡检中</span><span class="hero-note">Threads · X · 微博 · 小红书 · LINUX DO · 论坛 · 群内回传</span></div>
+    <div class="hero-top"><span class="live-pill"><span class="dot"></span>实时巡检中 · 每 10 分钟一扫</span><span class="hero-note">Threads · X · 微博 · 小红书 · 抖音 · LINUX DO · 论坛 · 群内回传</span></div>
     <h1>小元邀请码抓码站</h1>
-    <p class="lede">腾讯小元（元宝团队的个人 AI 助手）现在是邀请体验：App 能免费下，但要输 <strong>5 位邀请码</strong>才能进。本站全网收集公开分享的小元邀请码，验过格式、标清来源，只留 24 小时内的新码。<strong>一码只能用一次，越新越有机会，抢到赶紧试。</strong>这不是腾讯官方页面。</p>
+    <p class="lede">腾讯小元（元宝团队的个人 AI 助手）现在是邀请体验：App 能免费下，但要输 <strong>5 位邀请码</strong>才能进。本站是全网首家小元码源——每 10 分钟扫一轮公开帖，收集公开分享的邀请码，验过格式、标清来源，只留 24 小时内的新码。<strong>一码只能用一次，越新越有机会，抢到赶紧试。</strong>这不是腾讯官方页面。</p>
   </header>
 
   <section aria-label="AI交流群28" style="display:flex;gap:20px;align-items:center;background:#fff7e6;border:3px solid #ff9628;border-radius:20px;padding:12px 16px;margin:14px 0 0;box-shadow:0 6px 18px rgba(255,150,40,.20)">
@@ -84,30 +109,60 @@
 
   <dl class="meta">
     <div><dt>最近更新</dt><dd id="lastUpdated">—</dd></div>
-    <div><dt>巡检</dt><dd>全网公开帖 + 群内回传<small>只显示 24 小时内发出的码</small></dd></div>
+    <div><dt>巡检</dt><dd>每 10 分钟扫公开帖<small>人工核对后上站，只显示 24 小时内发出的码</small></dd></div>
+    <div><dt>下次刷新</dt><dd><span id="countdown">5 分钟</span><small>本页自动拉取新码</small></dd></div>
     <div><dt>当前收录</dt><dd id="summary">—</dd></div>
   </dl>
 
+  <div id="newAlert" role="alert"></div>
+  <div id="spotlight"></div>
+
+  <div class="filters">
+    <label><input type="checkbox" id="availOnly">只看可能可用</label>
+    <label><input type="checkbox" id="freshOnly">只看 1 小时内的</label>
+    <label><input type="checkbox" id="notifyOn">新码推送到手机（锁屏也提醒）</label>
+    <button type="button" class="btn quiet" id="refreshNow">立即刷新</button>
+  </div>
+
   <h2>最新邀请码</h2>
   <div id="list"><div class="card empty"><div class="big">正在拉取最新码…</div></div></div>
-  <p style="color:var(--muted);font-size:.88rem">本站只收 5 位、字母数字组成的码，骂人谐音、品牌词这类假码一律不收。码能不能用以小元 App 为准，被人抢先用了就等下一批，或者进群蹲回传。</p>
+  <p style="color:var(--muted);font-size:.88rem">本站只收 5 位、字母和数字都有的码，骂人谐音（91、78、SB、2B 这类）、品牌词这类假码一律不收。15 分钟内发出的标「实时新码」排在最前。码能不能用以小元 App 为准，被人抢先用了点「我试过了」它就不再显示，等下一批，或者进群蹲回传。</p>
 
   <h2>没码怎么办：问卷排队</h2>
   <div class="card">
     <ol class="steps">
       <li>先装好小元：苹果在 App Store 搜「小元」，安卓在应用宝 / 小米 / 华为 / vivo 应用商店搜「小元」或「小元-AI伙伴」，认准腾讯出品；官网是 <a href="https://xy.tencent.com/" target="_blank" rel="noopener">xy.tencent.com</a>。</li>
-      <li>打开 App，停在输入邀请码的页面，点「报名抢先体验」，把问卷填完提交。</li>
+      <li>打开 App，停在输入邀请码的页面，点「报名抢先体验」，把问卷填完提交。问卷会问你用没用过 Muse、小豆这些，如实填。</li>
       <li>等官方筛选，过审会发短信通知，再打开 App 就能进。账号和元宝互通。</li>
-      <li>排队期间蹲本站和群里：有人公开分享码、群里有人回传，第一时间就会上站。</li>
+      <li>排队期间蹲本站和群里：有人公开分享码、群里有人回传，第一时间就会上站。把上面「新码推送」打开，锁屏也能收到。</li>
     </ol>
-    <div class="warnbox">⚠️ 官方没卖码，也没公布价格。外面几百块一个的码别买，资格随时可能放开，买了就是白花钱。</div>
+    <div class="warnbox">⚠️ 官方没卖码，也没公布价格。外面几百块一个的码别买，资格随时可能放开，买了就是白花钱；要求先付押金、激活后返还新码的更是套路。</div>
+  </div>
+
+  <h2>去哪蹲码</h2>
+  <p style="color:var(--muted);font-size:.94rem">本站的码就来自这些地方的公开分享。点按钮复制搜索词，去对应平台搜最新帖，看到码先抢、再回来对一下本站有没有收录。</p>
+  <div class="plats">
+    <div class="platcard"><b>Threads</b><span>搜体验帖和互助帖，新码常先出现在这</span><button type="button" class="btn quiet" data-kw="小元邀请码">复制搜索词</button></div>
+    <div class="platcard"><b>X</b><span>搜中文帖，留意放码和互助</span><button type="button" class="btn quiet" data-kw="小元邀请码">复制搜索词</button></div>
+    <div class="platcard"><b>微博</b><span>搜实时帖，官方和体验官都可能放码</span><button type="button" class="btn quiet" data-kw="小元 邀请码">复制搜索词</button></div>
+    <div class="platcard"><b>小红书</b><span>搜体验笔记，评论区常有人分享</span><button type="button" class="btn quiet" data-kw="小元邀请码">复制搜索词</button></div>
+    <div class="platcard"><b>抖音</b><span>搜体验视频，码多藏在评论区</span><button type="button" class="btn quiet" data-kw="小元邀请码">复制搜索词</button></div>
+    <div class="platcard"><b>LINUX DO</b><span>搜分享帖和互助帖</span><button type="button" class="btn quiet" data-kw="小元 邀请码">复制搜索词</button></div>
+    <div class="platcard"><b>微信</b><span>搜公众号 / 视频号的体验帖</span><button type="button" class="btn quiet" data-kw="小元 邀请码">复制搜索词</button></div>
+    <div class="platcard"><b>AI交流群</b><span>群内公益分享，进群蹲回传最快</span><button type="button" class="btn quiet" id="scrollQr">看群二维码</button></div>
   </div>
 
   <h2>有码？回传上站</h2>
   <div class="card">
-    <p>你已经进小元了、能生成邀请码，或者手里有多余的码，进上面那个 AI 交流群把码发出来，我收录上站，帮后面的人一把。进了的人再回传新码，池子就滚起来了。</p>
+    <p>你已经进小元了、能生成邀请码，或者手里有多余的码，进上面那个 AI 交流群把码发出来，我核对后收录上站，帮后面的人一把。进了的人再回传新码，池子就滚起来了。</p>
     <p style="margin:0">做抓码站、导航站的朋友：本站的码汇总成公开数据文件 <a href="data.json">data.json</a>，可以直接接入，注明来源即可。</p>
   </div>
+
+  <h2>常见问题</h2>
+  <details><summary>小元邀请码是几位的？</summary><p>5 位，字母和数字组成，输入页就是 5 个格子。不是 5 位的、纯字母纯数字的，基本是假码。</p></details>
+  <details><summary>为什么站上经常没码？</summary><p>小元的码还没开始公开流通，进人主要靠问卷过审，公开过的码很快就失效。本站每 10 分钟扫一轮公开帖，有真码核对后立刻上站；没码的时候先填问卷排队，再进群蹲回传。</p></details>
+  <details><summary>码被别人用了怎么办？</summary><p>一码只能用一次，公开的码拼手速。点「我试过了」把用掉的码藏起来，开新码推送，下一批一到立刻抢。</p></details>
+  <details><summary>要花钱买码吗？</summary><p>不用。官方没卖码，下载免费，问卷排队免费。外面几百块一个的别买，资格放开就白花钱。</p></details>
 
   <footer>
     社区收集，非腾讯官方页面 · 码来自公开分享与群内回传，能否使用以小元 App 为准<br>
@@ -120,9 +175,19 @@
   var BAD = ["JB","SB","CNM","NMSL","TMD","2B","NC","MLGB","NMB","DSB","TNND","RNM","NND","NMD","CAO","FUCK","SHIT","91","78","13","27","38","69","250","V50","KFC","OPENAI","CLOUD"];
   function validCode(c){
     if(!/^[A-Z0-9]{5}$/.test(c)) return false;
+    if(!(/[A-Z]/.test(c) && /[0-9]/.test(c))) return false;
     for(var i=0;i<BAD.length;i++){ if(c.indexOf(BAD[i])!==-1) return false; }
     return true;
   }
+  function store(key, val){
+    try{
+      if(val===undefined) return JSON.parse(localStorage.getItem(key)||"null");
+      localStorage.setItem(key, JSON.stringify(val));
+    }catch(e){ return null; }
+  }
+  var tried = store("xiaoyuan-tried-v1") || {};
+  var seen = store("xiaoyuan-seen-v1") || {};
+  var firstLoad = true;
   function ago(iso){
     var m = Math.max(0, Math.round((Date.now()-new Date(iso).getTime())/60000));
     if(m<1) return "刚刚";
@@ -135,53 +200,137 @@
     t.textContent=msg; t.classList.add("show");
     setTimeout(function(){t.classList.remove("show")},2200);
   }
-  window.copyCode=function(code){
-    function done(){ toast("已复制 "+code+"，去小元 App 输码开启体验"); }
+  function copyText(text, msg){
+    function done(){ toast(msg); }
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(code).then(done,function(){fallback()});
+      navigator.clipboard.writeText(text).then(done,function(){fallback()});
     } else fallback();
     function fallback(){
       var ta=document.createElement("textarea");
-      ta.value=code; document.body.appendChild(ta); ta.select();
-      try{document.execCommand("copy");done();}catch(e){toast("复制失败，长按码手动复制");}
+      ta.value=text; document.body.appendChild(ta); ta.select();
+      try{document.execCommand("copy");done();}catch(e){toast("复制失败，长按手动复制");}
       ta.remove();
     }
+  }
+  window.copyCode=function(code){ copyText(code, "已复制 "+code+"，去小元 App 输码开启体验"); };
+  window.triedCode=function(code){
+    tried[code]=Date.now(); store("xiaoyuan-tried-v1", tried);
+    toast(code+" 已藏起来，等下一批新码");
+    if(window.__lastData) render(window.__lastData);
   };
   function esc(s){return String(s||"").replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]})}
+  function beep(){
+    try{
+      var ctx = new (window.AudioContext||window.webkitAudioContext)();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value = 880; g.gain.value = 0.08;
+      o.start(); o.stop(ctx.currentTime + 0.25);
+    }catch(e){}
+  }
+  function checkNew(codes){
+    var fresh = codes.filter(function(it){ return it.status!=="used" && !seen[it.code]; });
+    codes.forEach(function(it){ seen[it.code]=1; });
+    store("xiaoyuan-seen-v1", seen);
+    if(firstLoad || !fresh.length) return;
+    var box = document.getElementById("newAlert");
+    box.textContent = "🔔 新码到了：" + fresh.map(function(it){return it.code}).join("、") + "，赶紧抢！";
+    box.style.display = "block";
+    beep();
+    var notify = document.getElementById("notifyOn");
+    if(notify.checked && "Notification" in window && Notification.permission==="granted"){
+      try{ new Notification("小元新邀请码到了", {body: fresh.map(function(it){return it.code}).join("、")+"，一码一次，赶紧去小元 App 输码"}); }catch(e){}
+    }
+  }
   function render(data){
+    window.__lastData = data;
     document.getElementById("lastUpdated").textContent = data.lastUpdated ? new Date(data.lastUpdated).toLocaleString("zh-CN",{hour12:false}) : "—";
     var now = Date.now();
-    var codes = (data.codes||[]).filter(function(it){
-      var c = String(it.code||"").toUpperCase();
-      if(!validCode(c)) return false;
-      var t = new Date(it.postedAtUtc||it.foundAt||0).getTime();
-      return t && (now-t) <= 24*3600*1000;
-    }).sort(function(a,b){return new Date(b.postedAtUtc||b.foundAt)-new Date(a.postedAtUtc||a.foundAt)});
-    var avail = codes.filter(function(it){return it.status!=="used"}).length;
-    document.getElementById("summary").textContent = codes.length ? ("共 "+codes.length+" 个 · 可能可用 "+avail+" 个") : "暂无新码";
+    var codes = (data.codes||[]).map(function(it){
+      it.code = String(it.code||"").toUpperCase();
+      it._t = new Date(it.postedAtUtc||it.foundAt||0).getTime();
+      return it;
+    }).filter(function(it){
+      return validCode(it.code) && it._t && (now-it._t) <= 24*3600*1000 && !tried[it.code];
+    }).sort(function(a,b){
+      var fa = (now-a._t<=15*60000 && a.status!=="used") ? 0 : 1;
+      var fb = (now-b._t<=15*60000 && b.status!=="used") ? 0 : 1;
+      return fa-fb || b._t-a._t;
+    });
+    checkNew(codes);
+    firstLoad = false;
+    var avail = codes.filter(function(it){return it.status!=="used"});
+    document.getElementById("summary").textContent = codes.length ? ("共 "+codes.length+" 个 · 可能可用 "+avail.length+" 个") : "暂无新码";
+    var spot = document.getElementById("spotlight");
+    if(avail.length){
+      var top = avail[0];
+      spot.innerHTML = '<div class="spotlight"><div><div class="spot-label"><span class="dot"></span>最新可能可用 · 先抢这个</div>'
+        + '<div class="spot-code">'+top.code+'</div>'
+        + '<div class="spot-src">'+esc(top.platform||"公开分享")+(top.author?(" · "+esc(top.author)):"")+" · "+ago(top.postedAtUtc||top.foundAt)+'</div></div>'
+        + '<div class="spot-btns"><button class="btn" onclick="copyCode(\''+top.code+'\')">复制邀请码</button>'
+        + '<button class="btn ghost" onclick="triedCode(\''+top.code+'\')">我试过了</button></div></div>';
+    } else spot.innerHTML = "";
+    var availOnly = document.getElementById("availOnly").checked;
+    var freshOnly = document.getElementById("freshOnly").checked;
+    var show = codes.filter(function(it){
+      if(availOnly && it.status==="used") return false;
+      if(freshOnly && now-it._t > 3600*1000) return false;
+      return true;
+    });
     var list = document.getElementById("list");
-    if(!codes.length){
-      list.innerHTML = '<div class="card empty"><div class="big">暂时没有公开的新码</div>小元的码还没开始公开流通，公开过的都失效了。先填问卷排队，再进群蹲回传——有新码第一时间上站。</div>';
+    if(!show.length){
+      list.innerHTML = '<div class="card empty"><div class="big">'+(codes.length?"当前筛选下没有码":"暂时没有公开的新码")+'</div>'
+        + (codes.length?"换个筛选看看，或者等下一批。":"小元的码还没开始公开流通，公开过的都失效了。先填问卷排队，再进群蹲回传——有新码第一时间上站。")+'</div>';
       return;
     }
-    list.innerHTML = codes.map(function(it){
-      var c = String(it.code).toUpperCase();
+    list.innerHTML = show.map(function(it){
       var used = it.status==="used";
+      var fresh = !used && now-it._t <= 15*60000;
       var src = esc(it.platform||"公开分享") + (it.author?(" · "+esc(it.author)):"") + " · " + ago(it.postedAtUtc||it.foundAt);
       if(it.postUrl) src += ' · <a href="'+esc(it.postUrl)+'" target="_blank" rel="noopener">原帖</a>';
-      return '<div class="code-row"><span class="code">'+c+'</span>'
+      return '<div class="code-row'+(fresh?" fresh":"")+'"><span class="code">'+it.code+'</span>'
+        + (fresh?'<span class="tag fresh">实时新码</span>':"")
         + '<span class="tag'+(used?" used":"")+'">'+(used?"已使用":"可能可用")+'</span>'
         + '<span class="src">'+src+'</span>'
-        + '<button class="copy-btn" onclick="copyCode(\''+c+'\')">复制</button></div>';
+        + '<span class="row-btns"><button class="btn quiet" onclick="copyCode(\''+it.code+'\')">复制</button>'
+        + '<button class="btn quiet" onclick="triedCode(\''+it.code+'\')">我试过了</button></span></div>';
     }).join("");
   }
+  var countdown = 300;
   function load(){
     fetch("data.json?t="+Date.now()).then(function(r){return r.json()}).then(render).catch(function(){
       document.getElementById("list").innerHTML = '<div class="card empty"><div class="big">拉取失败</div>刷新一下再试，或者进群蹲码。</div>';
     });
   }
+  setInterval(function(){
+    countdown--;
+    if(countdown<=0){ countdown=300; load(); }
+    document.getElementById("countdown").textContent = countdown>90 ? Math.ceil(countdown/60)+" 分钟" : countdown+" 秒";
+  },1000);
+  document.getElementById("refreshNow").addEventListener("click",function(){ countdown=300; load(); toast("已刷新"); });
+  ["availOnly","freshOnly"].forEach(function(id){
+    document.getElementById(id).addEventListener("change",function(){ if(window.__lastData) render(window.__lastData); });
+  });
+  var notify = document.getElementById("notifyOn");
+  notify.checked = !!store("xiaoyuan-notify-v1");
+  notify.addEventListener("change",function(){
+    if(notify.checked && "Notification" in window && Notification.permission==="default"){
+      Notification.requestPermission().then(function(p){
+        if(p!=="granted"){ notify.checked=false; store("xiaoyuan-notify-v1",false); toast("通知权限没开，新码提醒开不了"); }
+        else { store("xiaoyuan-notify-v1",true); toast("新码推送已开，锁屏也能收到"); }
+      });
+    } else {
+      store("xiaoyuan-notify-v1", notify.checked);
+      toast(notify.checked ? "新码推送已开" : "新码推送已关");
+    }
+  });
+  document.querySelectorAll("[data-kw]").forEach(function(btn){
+    btn.addEventListener("click",function(){ copyText(btn.getAttribute("data-kw"), "已复制搜索词，去平台搜最新帖"); });
+  });
+  document.getElementById("scrollQr").addEventListener("click",function(){
+    document.querySelector('[aria-label="AI交流群28"]').scrollIntoView({behavior:"smooth"});
+  });
   load();
-  setInterval(load, 10*60*1000);
 })();
 </script>
 </body>
