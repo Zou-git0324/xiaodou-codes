@@ -175,6 +175,17 @@
     <p style="margin:0">做抓码站、导航站的朋友：本站的码汇总成公开数据文件 <a href="data.json">data.json</a>，可以直接接入，注明来源即可。</p>
   </div>
 
+  <h2>分享邀请码 · 一起制码</h2>
+  <div class="card">
+    <p>已经进小元的朋友，把你能生成的邀请码分享出来，码进本站池子，帮后面的人进。分享的人越多，池子越大，这就是咱自己的码源。</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0">
+      <input id="shareCode" maxlength="5" placeholder="5 位邀请码" style="flex:1;min-width:150px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase;background:var(--paper2);color:var(--ink)">
+      <button type="button" class="btn" id="shareBtn">生成分享文本</button>
+    </div>
+    <p id="shareOut" style="display:none;background:var(--paper2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:.94rem"></p>
+    <p style="color:var(--muted);font-size:.88rem;margin:0">点按钮生成文本并复制，发到上面 AI 交流群里，我核对后收录上站，累计收录数当场涨。假码、骂人谐音码会被过滤，不上站。</p>
+  </div>
+
   <h2>最近动态</h2>
   <div class="card" id="feedCard"><ul class="feed" id="feed"><li>巡检中，有新码上站会显示在这里。</li></ul></div>
 
@@ -318,11 +329,14 @@
       var fresh = !used && now-it._t <= 15*60000;
       var src = esc(it.platform||"公开分享") + (it.author?(" · "+esc(it.author)):"") + " · " + ago(it.postedAtUtc||it.foundAt);
       if(it.postUrl) src += ' · <a href="'+esc(it.postUrl)+'" target="_blank" rel="noopener">原帖</a>';
-      return '<div class="code-row'+(fresh?" fresh":"")+'"><span class="code">'+it.code+'</span>'
+      var revealed = store("xiaoyuan-revealed-v1") || {};
+      var isRev = !!revealed[it.code];
+      var shown = isRev ? it.code : (it.code.slice(0,2)+"*"+it.code.slice(3));
+      return '<div class="code-row'+(fresh?" fresh":"")+'"><span class="code">'+shown+'</span>'
         + (fresh?'<span class="tag fresh">实时新码</span>':"")
         + '<span class="tag'+(used?" used":"")+'">'+(used?"已使用":"可能可用")+'</span>'
         + '<span class="src">'+src+'</span>'
-        + '<span class="row-btns"><button class="btn quiet" onclick="copyCode(\''+it.code+'\')">复制</button>'
+        + '<span class="row-btns"><button class="btn quiet" onclick="revealCode(\''+it.code+'\')">'+(isRev?"复制":"揭晓并复制")+'</button>'
         + '<button class="btn quiet" onclick="triedCode(\''+it.code+'\')">我试过了</button></span></div>';
     }).join("");
   }
@@ -359,6 +373,21 @@
   });
   document.getElementById("scrollQr").addEventListener("click",function(){
     document.querySelector('[aria-label="AI交流群28"]').scrollIntoView({behavior:"smooth"});
+  });
+  window.revealCode=function(code){
+    var r=store("xiaoyuan-revealed-v1")||{};
+    r[code]=(r[code]||0)+1; store("xiaoyuan-revealed-v1",r);
+    copyCode(code);
+    if(window.__lastData) render(window.__lastData);
+  };
+  document.getElementById("shareBtn").addEventListener("click",function(){
+    var v=document.getElementById("shareCode").value.trim().toUpperCase();
+    var out=document.getElementById("shareOut");
+    out.style.display="block";
+    if(!validCode(v)){ out.textContent="这个码过不了过滤：要 5 位、字母数字都有，骂人谐音和品牌词不收。核对一下再分享。"; return; }
+    var text="分享小元邀请码："+v+"（一码一次，先到先得，用了请回传新码）";
+    out.textContent=text+" —— 已复制，发到 AI 交流群即可收录上站。";
+    copyText(text,"分享文本已复制，发到群里即可");
   });
   load();
 })();
