@@ -1,7 +1,13 @@
 {
   "note": "候选码池：自动收集、未经核对，不代表能用。核对上站见 data.json。",
-  "lastSweepUtc": "2026-12-30T16:03:56Z",
+  "lastSweepUtc": "2026-12-31T09:51:52Z",
   "candidates": [
+    {
+      "code": "X8AD4",
+      "foundAtUtc": "2026-12-31T09:51:52Z",
+      "source": "duckduckgo 搜索「小元邀请码 送 先到先得」",
+      "snippet": "xyz/xiaoyuan-invite-how-to-get 2. 腾讯 小元的邀请码，还有一份，先到先得哈：X8ad4。$腾讯控股(00700)$ - 雪球 腾讯 小元的邀请码，还有一份，先到先得哈"
+    },
     {
       "code": "G1C2K",
       "foundAtUtc": "2026-12-30T16:03:56Z",
